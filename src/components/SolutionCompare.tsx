@@ -121,7 +121,7 @@ export default function SolutionCompare() {
   const store = useColdChainStore()
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 no-print">
       <div className="flex items-center justify-between">
         <h2 className="section-title flex items-center gap-2 mb-0">
           <Snowflake className="w-3.5 h-3.5" />

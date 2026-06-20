@@ -129,31 +129,73 @@ select {
 }
 
 @media print {
-  body {
-    background: white !important;
-    color: #1a1a1a !important;
+  @page {
+    size: A4;
+    margin: 0;
   }
-
-  .no-print {
+  html, body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+  }
+  #root > div > div {
+    min-height: 297mm !important;
+  }
+  #root {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .no-print,
+  .snow-particle,
+  header,
+  footer {
     display: none !important;
   }
-
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  main > div {
+    grid-template-columns: 1fr !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100% !important;
+  }
+  main > div > div {
+    width: 100% !important;
+  }
   .glass-card {
     background: white !important;
-    border: 1px solid #e5e7eb !important;
+    border: none !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
-
   .print-only {
     display: block !important;
+    width: 100% !important;
+    page-break-inside: avoid;
+    color: #1a1a1a !important;
   }
-
   input, select, textarea {
     border: none !important;
     background: transparent !important;
     color: #1a1a1a !important;
     padding: 0 !important;
+    box-shadow: none !important;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
 
